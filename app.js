@@ -65,7 +65,7 @@
       shortDesc:
         'Transfer-learning chest X-ray classifier using ResNet-18 with class-weighted loss and Grad-CAM visual heatmaps highlighting pulmonary infiltrates.',
       liveUrl: '',
-      repoUrl: 'https://github.com/tec-ritam',
+      repoUrl: 'https://github.com/tec-ritam/Pneumonia-Detection',
       stack: ['Python', 'PyTorch', 'ResNet-18', 'Grad-CAM', 'AdamW', 'Google Colab'],
       metrics: [
         { val: '88.14%', lbl: 'Test accuracy' },
@@ -88,7 +88,7 @@
       shortDesc:
         'Multivariate stacked LSTM network (64 -> 32 units) forecasting next-step patient heart rate across 6 time-steps and 5 physiological features.',
       liveUrl: '',
-      repoUrl: 'https://github.com/tec-ritam',
+      repoUrl: 'https://github.com/tec-ritam/Patient-Health-LSTM',
       stack: ['Python', 'LSTM', 'Time-Series', 'Jupyter', 'Physiological Data'],
       metrics: [
         { val: '6x5', lbl: 'Input sequence window' },
@@ -971,10 +971,14 @@
       return;
     }
 
+    const repoDescFallback = {
+      'Pneumonia-Detection': 'Chest X-ray pneumonia classification with ResNet-18 transfer learning and Grad-CAM explainability.'
+    };
+
     grid.innerHTML = filtered
       .map(
-        (repo) => `
-      <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="card-surface repo-card reveal revealed">
+        (repo, idx) => `
+      <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="card-surface repo-card reveal revealed filter-enter" style="animation-delay:${idx * 45}ms">
         <div class="project-head">
           <span class="project-kind">
             <span class="dot repo" aria-hidden="true"></span>
@@ -983,7 +987,7 @@
           <span class="project-meta" style="display:inline-flex;align-items:center;gap:4px;"><svg class="icon" style="width:14px;height:14px;" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> ${Number(repo.stargazers_count || 0)}</span>
         </div>
         <h4 class="project-title" style="font-size:16px;">${escapeHtml(repo.name)}</h4>
-        <p class="project-desc" style="font-size:13px;">${escapeHtml(repo.description || 'Source repository on GitHub.')}</p>
+        <p class="project-desc" style="font-size:13px;">${escapeHtml(repo.description || repoDescFallback[repo.name] || 'Source repository on GitHub.')}</p>
       </a>
     `
       )
@@ -993,20 +997,48 @@
   async function fetchGitHubRepos() {
     const countEl = $('#githubCount');
     try {
-      const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=15`);
+      const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=20`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       githubRepos = data
-        .filter((r) => !r.fork && r.name !== 'ForgeFit-Ritam' && r.name !== 'photogalary')
-        .slice(0, 6);
+        .filter((r) => !r.fork)
+        .slice(0, 12);
     } catch {
       githubRepos = [
         {
           name: 'my-portfolio',
-          description: 'Personal developer portfolio built with semantic HTML, CSS design system, and vanilla JavaScript.',
+          description: 'Developer portfolio with Graphite-Ink design system, interactive workbench, and full motion suite.',
           language: 'HTML',
-          stargazers_count: 0,
+          stargazers_count: 1,
           html_url: 'https://github.com/tec-ritam/my-portfolio'
+        },
+        {
+          name: 'ForgeFit-Ritam',
+          description: 'Strength & physique logbook with React, TypeScript, Supabase, and MediaPipe pose tracking.',
+          language: 'TypeScript',
+          stargazers_count: 1,
+          html_url: 'https://github.com/tec-ritam/ForgeFit-Ritam'
+        },
+        {
+          name: 'photogalary',
+          description: 'PixVerse — Private Photo Archive built with React, Vite, Express, Supabase, and Netlify.',
+          language: 'JavaScript',
+          stargazers_count: 1,
+          html_url: 'https://github.com/tec-ritam/photogalary'
+        },
+        {
+          name: 'Patient-Health-LSTM',
+          description: 'Patient Health Time-Series Forecasting Using LSTM — Deep Learning Vital Signs Forecasting.',
+          language: 'Jupyter Notebook',
+          stargazers_count: 1,
+          html_url: 'https://github.com/tec-ritam/Patient-Health-LSTM'
+        },
+        {
+          name: 'Pneumonia-Detection',
+          description: 'Chest X-ray pneumonia classification with ResNet-18 transfer learning and Grad-CAM explainability.',
+          language: 'Jupyter Notebook',
+          stargazers_count: 1,
+          html_url: 'https://github.com/tec-ritam/Pneumonia-Detection'
         }
       ];
       if (countEl) countEl.textContent = 'Offline fallback';
