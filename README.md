@@ -6,17 +6,17 @@
 [![Responsive](https://img.shields.io/badge/Design-Mobile_Responsive-38B2AC?style=for-the-badge&logo=responsive&logoColor=white)](#)
 [![GitHub Pages](https://img.shields.io/badge/Deployment-GitHub_Pages-222222?style=for-the-badge&logo=github&logoColor=white)](https://pages.github.com/)
 
-Welcome to the official source code for **Ritam Bhoumik's Developer Portfolio**. This website is built with modern web standards, featuring an interactive Loopstack-inspired glassmorphic design system, smooth micro-animations, and a zero-framework footprint for fast load times.
+Welcome to the official source code for **Ritam Bhoumik's Developer Portfolio**. Built with semantic HTML5, a Graphite-Ink CSS design system, and vanilla JavaScript with zero framework overhead.
 
 ---
 
 ## Design & Experience Highlights
 
-- **Zero Framework Overhead**: Built with pure semantic HTML5, modern CSS3 (Custom Properties, Flexbox, Grid, keyframe animations), and vanilla JavaScript.
-- **Interactive Glassmorphism Cursor**: Custom dual-element cursor featuring an outer tracking ring and an interactive floating glass badge reacting dynamically to hovered elements.
-- **Ambient Tech Theme**: Dark aesthetic with deep purple and cyan background glows, subtle noise textures, and frosted glass cards (`backdrop-filter: blur`).
-- **Responsive by Design**: Fluid layouts optimized across smartphones, tablets, and desktop displays with a sliding mobile drawer navigation.
-- **Custom Typography**: Styled with Google Fonts: *Syne* for modern bold headers, *DM Mono* for technical snippets, and *Instrument Serif* for editorial accents.
+- **Zero Framework Overhead**: Built with semantic HTML5, modular CSS3 custom properties, and vanilla ES6+ JavaScript.
+- **Interactive Hero Workbench**: Live project switcher for ForgeFit, PixVerse, and ResNet-18 CNN over a code-glyph canvas.
+- **Interactive Filtering & Search**: Filter capabilities by domain, filter projects by category or technology stack, and inspect full architecture modals.
+- **Quick Navigation & CV Preview**: Keyboard command palette (`Ctrl+K`), scrollspy navigation, and an interactive Curriculum Vitae preview modal.
+- **Usable Contact Composer**: Topic selection, inline validation, direct `mailto:` and Gmail compose triggers, and one-click email/draft copy.
 
 ---
 
@@ -37,7 +37,7 @@ Welcome to the official source code for **Ritam Bhoumik's Developer Portfolio**.
 
 ### 4. Featured Projects (`#projects`)
 - **PixVerse**: Cloud photo gallery with Supabase, in-browser photo editing, and memories timeline.
-- **ForgeFit**: AI-powered fitness tracking platform featuring Google MediaPipe pose tracking and physique analytics.
+- **ForgeFit**: Strength & physique logbook featuring React, Supabase, Google MediaPipe webcam rep counting, physique symmetry scanning, weekly split planning, and strength analytics.
 - **Pneumonia Detection CNN**: PyTorch transfer learning model (ResNet-18) with Grad-CAM explainability for medical radiograph analysis.
 
 ### 5. Certifications & Achievements (`#certificates`)
@@ -54,9 +54,10 @@ Welcome to the official source code for **Ritam Bhoumik's Developer Portfolio**.
 
 ```
 my-portfolio/
-├── index.html      # Complete semantic single-page layout & structure
-├── style.css       # Custom glassmorphism design system, typography & animations
-└── README.md       # Comprehensive documentation
+├── index.html      # Semantic single-page layout & interactive modals
+├── style.css       # Graphite-Ink design system, typography & transitions
+├── app.js          # Workbench, filtering, GitHub API, command palette & form logic
+└── README.md       # Project documentation
 ```
 
 ---

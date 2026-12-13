@@ -2,674 +2,657 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Ritam Bhoumik's developer portfolio showcasing skills, projects, and experiences in Java, Web Development, and OOP."/>
-  <title>Ritam | Developer Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
-
-  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ritam Bhoumik — BCA student and full-stack developer building Java, React, TypeScript, Supabase, and applied machine learning systems." />
+  <title>Ritam Bhoumik — Developer Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<!-- Custom Cursor (Loopstack glassmorphism) -->
-<div id="ls-cursor-ring" class="ls-cursor-ring"></div>
-<div id="ls-glass-card" class="ls-glass-card">
-    <span class="ls-cursor-text"><span class="text-white">Say</span> Hello!</span>
-</div>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Ritam Bhoumik home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>Ritam Bhoumik</span>
+      </a>
 
-<!-- NAV -->
-<nav>
-  <a href="#hero" class="logo">Ritam.</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#certificates">Certs</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="#contact" class="nav-cta">Hire Me</a>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#certificates" class="nav-link" data-section="certificates">Certificates</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+      </ul>
 
-<!-- MOBILE NAV -->
-<div class="mobile-nav-backdrop" id="mobileNavBackdrop" onclick="closeMobileNav()"></div>
-<div class="mobile-nav" id="mobileNav">
-  <a href="#about" onclick="closeMobileNav()">About</a>
-  <a href="#skills" onclick="closeMobileNav()">Skills</a>
-  <a href="#projects" onclick="closeMobileNav()">Projects</a>
-  <a href="#certificates" onclick="closeMobileNav()">Certificates</a>
-  <a href="#contact" onclick="closeMobileNav()">Contact</a>
-</div>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-grid-bg"></div>
-  <div class="hero-glow"></div>
-  <div class="hero-glow2"></div>
-  <div class="hero-tag">
-    <span class="status-dot"></span>
-    Available for opportunities
-  </div>
-  <h1>
-    Building <span id="typed-text" style="font-family:'Instrument Serif',serif;font-style:italic;color:var(--accent);"></span><br/>
-    experiences<br/>
-    that matter.
-  </h1>
-  <p class="hero-sub">
-    <strong>BCA student</strong> at Brainware University &nbsp;·&nbsp;
-    <strong>Java & OOP</strong> enthusiast &nbsp;·&nbsp;
-    Passionate about clean code and creative solutions.
-  </p>
-  <div class="hero-btns">
-    <a href="#projects" class="btn-primary">View My Work →</a>
-    <a href="#contact" class="btn-secondary">Get In Touch</a>
-    <a href="https://drive.google.com/file/d/17HomoFFE7atnHoKQ_m1QRoerOWU-dCPV/view?usp=sharing" class="btn-cv" target="_blank" rel="noopener" aria-label="Download Ritam CV">⬇ Download CV</a>
-  </div>
-  <div class="scroll-hint">
-    scroll down
-    <span></span>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-label">01 — About</div>
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <h2>A developer<br/>who loves to<br/><em style="font-family:'Instrument Serif',serif;color:var(--accent)">build things.</em></h2>
-      <p>
-        I'm <strong>Ritam</strong>, a BCA student at <strong>Brainware University</strong>, currently
-        in my 4th semester diving deep into Object-Oriented Programming in Java and building real-world
-        applications that solve real problems.
-      </p>
-      <p>
-        I believe in writing code that is not just functional, but <strong>clean, readable,
-        and elegant</strong>. When I'm not coding, you'll find me exploring new technologies,
-        working on creative projects, or leveling up my communication skills.
-      </p>
-      <p>
-        My goal? To become a <strong>full-stack developer</strong> who bridges beautiful design
-        with powerful backend systems.
-      </p>
-      <div class="about-stats">
-        <div class="stat-card">
-          <div class="stat-num">2+</div>
-          <div class="stat-label">Years of Coding</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">10+</div>
-          <div class="stat-label">Projects Built</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">6+</div>
-          <div class="stat-label">Languages Known</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">∞</div>
-          <div class="stat-label">Curiosity Level</div>
-        </div>
+      <div class="nav-actions">
+        <button type="button" class="cmd-trigger" id="openCmdBtn" aria-label="Open quick navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="cmd-label">Navigate</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-secondary" id="openCvBtn">Resume</button>
+        <a href="#contact" class="btn btn-sm btn-primary">Contact</a>
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg class="icon icon-18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        </button>
       </div>
     </div>
-    <div class="about-right reveal">
-      <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1rem;font-size:1rem;letter-spacing:.05em;">Tech Stack</h3>
-      <div class="tech-list">
-        <span class="tech-tag">Java</span>
-        <span class="tech-tag">OOP</span>
-        <span class="tech-tag">C</span>
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">PHP</span>
-        <span class="tech-tag">Node.js</span>
-        <span class="tech-tag">JavaScript</span>
-        <span class="tech-tag">HTML/CSS</span>
-        <span class="tech-tag">Tailwind CSS</span>
-        <span class="tech-tag">MySQL</span>
-        <span class="tech-tag">Git</span>
-        <span class="tech-tag">GitHub</span>
-        <span class="tech-tag">VS Code</span>
-        <span class="tech-tag">IntelliJ IDEA</span>
-        <span class="tech-tag">Data Structures</span>
-        <span class="tech-tag">Recursion</span>
-      </div>
+  </header>
 
-      <div class="currently-learning">
-        <div class="learning-label">🔭 Currently Learning</div>
-        <div class="learning-items">
-          <span class="learning-badge">React.js</span>
-          <span class="learning-badge">REST APIs</span>
-          <span class="learning-badge">JDBC</span>
-          <span class="learning-badge">Tailwind CSS</span>
+  <!-- Mobile Drawer -->
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <a href="#about" data-mobile-link>About</a>
+    <a href="#skills" data-mobile-link>Skills</a>
+    <a href="#projects" data-mobile-link>Projects</a>
+    <a href="#certificates" data-mobile-link>Certificates</a>
+    <a href="#contact" data-mobile-link>Contact</a>
+    <button type="button" id="mobileCvBtn">Resume</button>
+    <button type="button" id="mobileCmdBtn">Quick search <span class="kbd">Ctrl K</span></button>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <canvas class="hero-glyph-canvas" id="heroGlyphCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-status hero-anim-item hero-anim-1">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for internships and full-stack roles</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="hero-line-mask"><span class="hero-line-inner">Full-stack software</span></span>
+            <span class="hero-line-mask"><span class="hero-line-inner">and <span class="accent-ink">applied ML</span></span></span>
+            <span class="hero-line-mask"><span class="hero-line-inner">systems</span></span>
+          </h1>
+
+          <p class="hero-sub hero-anim-item hero-anim-2">
+            BCA student at Brainware University building Java, TypeScript, Supabase, and PyTorch applications from browser pose tracking to medical image diagnostics.
+          </p>
+
+          <div class="hero-actions hero-anim-item hero-anim-3">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore projects</span>
+              <svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button type="button" class="btn btn-secondary" id="heroCvBtn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+              <span>Preview resume</span>
+            </button>
+          </div>
+
+          <div class="hero-meta tabular hero-anim-item hero-anim-4">
+            <span class="hero-meta-item">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              <span>Brainware University · Sem 5</span>
+            </span>
+            <span class="hero-meta-item">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+              <span>Java · React · TypeScript · Python</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Workbench (The Moment) -->
+        <div class="workbench hero-anim-item hero-anim-wb" aria-label="Featured build preview">
+          <div class="workbench-bar">
+            <div class="workbench-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="workbench-tabs" role="tablist" aria-label="Switch featured project">
+              <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" data-wb="forgefit">ForgeFit</button>
+              <button type="button" class="wb-tab" role="tab" aria-selected="false" data-wb="pixverse">PixVerse</button>
+              <button type="button" class="wb-tab" role="tab" aria-selected="false" data-wb="pneumonia">ResNet-18 CNN</button>
+            </div>
+          </div>
+          <div class="workbench-body" id="workbenchBody"></div>
         </div>
       </div>
+    </section>
 
-      <div style="margin-top:3rem;">
-        <h3 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:1.2rem;font-size:1rem;letter-spacing:.05em;">Education</h3>
-        <div style="border-left:2px solid var(--border);padding-left:1.5rem;display:flex;flex-direction:column;gap:1.5rem;">
+    <!-- 01 — About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
           <div>
-            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;">BCA — Bachelor of Computer Application</div>
-            <div style="color:var(--accent);font-size:.78rem;margin:.2rem 0;">Brainware University</div>
-            <div style="color:var(--muted);font-size:.75rem;">2024 – Present &nbsp;·&nbsp; 5th Semester</div>
+            <div class="section-kicker"><span class="num">01</span><span>About</span></div>
+            <h2 class="section-title">Engineering foundation and stack</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>
+              I'm <strong>Ritam Bhoumik</strong>, a 5th-semester BCA student at <strong>Brainware University</strong> in Kolkata focusing on object-oriented design in Java, full-stack web applications, and applied deep learning.
+            </p>
+            <p>
+              My workflow pairs clean frontend architecture with reliable backend storage and database security — shipping real deployed products alongside academic research models with reproducible benchmarks.
+            </p>
+            <p>
+              Click any technology tag on the right to filter matching projects below, or open my full academic CV from the navigation bar.
+            </p>
+
+            <div class="stats-row">
+              <div class="stat-card">
+                <div class="stat-num tabular" data-count="2" data-suffix="+">0</div>
+                <div class="stat-label">Years coding</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num tabular" data-count="4" data-suffix="">0</div>
+                <div class="stat-label">Flagship builds</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num tabular" data-count="10" data-suffix="+">0</div>
+                <div class="stat-label">Projects shipped</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-num tabular" data-count="3" data-suffix="">0</div>
+                <div class="stat-label">Cisco credentials</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-panel reveal">
+            <div>
+              <div class="panel-heading">
+                <span>Core technologies</span>
+                <span class="meta">Click to filter projects</span>
+              </div>
+              <div class="stack-tags" id="aboutStackTags">
+                <button type="button" class="stack-chip" data-filter-term="Java">Java</button>
+                <button type="button" class="stack-chip" data-filter-term="React">React</button>
+                <button type="button" class="stack-chip" data-filter-term="TypeScript">TypeScript</button>
+                <button type="button" class="stack-chip" data-filter-term="Supabase">Supabase</button>
+                <button type="button" class="stack-chip" data-filter-term="Python">Python</button>
+                <button type="button" class="stack-chip" data-filter-term="PyTorch">PyTorch</button>
+                <button type="button" class="stack-chip" data-filter-term="MediaPipe">MediaPipe</button>
+                <button type="button" class="stack-chip" data-filter-term="Node.js">Node.js</button>
+                <button type="button" class="stack-chip" data-filter-term="Tailwind">Tailwind CSS</button>
+                <button type="button" class="stack-chip" data-filter-term="SQL">MySQL &amp; Postgres</button>
+                <button type="button" class="stack-chip" data-filter-term="C">C &amp; DSA</button>
+                <button type="button" class="stack-chip" data-filter-term="Git">Git &amp; GitHub</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel-heading">
+                <span>Currently exploring</span>
+                <span class="meta">2026 focus</span>
+              </div>
+              <div class="stack-tags">
+                <span class="tag">PostgreSQL RLS</span>
+                <span class="tag">REST APIs</span>
+                <span class="tag">JDBC</span>
+                <span class="tag">Edge Vision Models</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="panel-heading">
+                <span>Education</span>
+                <span class="meta">BWU/BCA/24/160</span>
+              </div>
+              <div class="edu-item">
+                <div>
+                  <div class="edu-degree">Bachelor of Computer Application (BCA)</div>
+                  <div class="edu-school">Brainware University, Kolkata</div>
+                </div>
+                <div class="edu-meta">2024 – Present<br />5th Semester</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-label">02 — Skills</div>
-  <h2>What I <span style="font-family:'Instrument Serif',serif;font-style:italic;color:var(--accent2)">bring</span><br/>to the table.</h2>
-  <div class="skills-grid">
-    <div class="skill-card reveal">
-      <div class="skill-icon">☕</div>
-      <div class="skill-name">Java & OOP</div>
-      <div class="skill-desc">Classes, inheritance, polymorphism, encapsulation, abstraction, exception handling, collections & ArrayList.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="85%"></div></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🌐</div>
-      <div class="skill-name">Web Development</div>
-      <div class="skill-desc">HTML5, CSS3, Tailwind CSS, JavaScript ES6+, Node.js. Building responsive, fast, and accessible web interfaces.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="78%"></div></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🔢</div>
-      <div class="skill-name">Data Structures & Algorithms</div>
-      <div class="skill-desc">Arrays, linked lists, stacks, queues, recursion, backtracking — implemented in C and Java.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="72%"></div></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🗃️</div>
-      <div class="skill-name">Databases</div>
-      <div class="skill-desc">MySQL fundamentals, CRUD operations, relational design, connecting databases with Java (JDBC).</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="65%"></div></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🔧</div>
-      <div class="skill-name">Tools & Workflow</div>
-      <div class="skill-desc">Git, GitHub, VS Code, IntelliJ IDEA, command line. Version control and collaborative dev workflows.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="80%"></div></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🐍</div>
-      <div class="skill-name">Python</div>
-      <div class="skill-desc">Scripting, automation, file handling, working with libraries for data processing and utilities.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="60%"></div></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🐘</div>
-      <div class="skill-name">PHP</div>
-      <div class="skill-desc">Server-side scripting, array operations, form handling, working with dynamic web content.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="55%"></div></div>
-    </div>
-    <div class="skill-card reveal">
-      <div class="skill-icon">🎨</div>
-      <div class="skill-name">UI / Design Sense</div>
-      <div class="skill-desc">Dark-themed interfaces, component design, responsive layouts — clean aesthetics with purposeful structure.</div>
-      <div class="skill-bar-wrap"><div class="skill-bar" style="width:0" data-width="70%"></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS (GitHub API) -->
-<section id="projects">
-  <div class="section-label">03 — Projects</div>
-  <div class="projects-header">
-    <h2 style="margin-bottom:0;">Things I've <span style="font-family:'Instrument Serif',serif;font-style:italic;color:var(--accent)">built.</span></h2>
-    <a href="https://github.com/tec-ritam" target="_blank" class="gh-link">
-      ⬡ View All on GitHub
-    </a>
-  </div>
-  <div class="projects-grid" id="projectsGrid">
-    <a href="https://pixverse-gallery.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-card reveal tilt-card">
-      <div class="project-top">
-        <span class="project-icon">📸</span>
-        <span class="project-stars">★ Featured</span>
-      </div>
-      <div class="project-name">PixVerse — Cloud Photo Gallery</div>
-      <div class="project-desc">Full-stack photo gallery web app with multi-user isolation, Supabase Postgres & Storage, photo editor, album management, and timeline views.</div>
-      <div class="project-footer">
-        <span class="lang-badge" style="color:var(--accent2)">Live App</span>
-        <span class="project-arrow">→</span>
-      </div>
-    </a>
-
-    <a href="https://forgefit-ritam.netlify.app" target="_blank" rel="noopener noreferrer" class="project-card reveal tilt-card">
-      <div class="project-top">
-        <span class="project-icon">🔥</span>
-        <span class="project-stars">★ Featured</span>
-      </div>
-      <div class="project-name">ForgeFit — AI Gym Progress Tracker</div>
-      <div class="project-desc">Uses AI to analyze progress photos, track workouts, and keep you accountable in a beautiful dashboard.</div>
-      <div class="project-footer">
-        <span class="lang-badge" style="color:var(--accent2)">Live App</span>
-        <span class="project-arrow">→</span>
-      </div>
-    </a>
-    <p class="loading-text" id="ghLoading">// Loading projects from GitHub...</p>
-  </div>
-</section>
-
-<!-- CERTIFICATES -->
-<section id="certificates">
-  <div class="section-label">04 — Certificates & Achievements</div>
-  <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;">
-    <h2 style="margin-bottom:0;">Recognition &<br/><span style="font-family:'Instrument Serif',serif;font-style:italic;color:var(--accent3)">learning.</span></h2>
-    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
-      <a href="https://drive.google.com/drive/folders/17vBCbzudNODMPz4g6kh-DZgrmezmUNBO?usp=sharing" target="_blank" rel="noopener" class="btn-secondary" style="display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;" aria-label="View All Certificates">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        View All Certificates
-      </a>
-      <a href="https://drive.google.com/file/d/17HomoFFE7atnHoKQ_m1QRoerOWU-dCPV/view?usp=sharing" target="_blank" rel="noopener" class="btn-cv" style="display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap;" aria-label="Download Ritam CV">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download CV
-      </a>
-    </div>
-  </div>
-  <div class="certs-grid">
-
-    <!-- Add real certificates below — clone and fill these cards -->
-
-    <div class="cert-card reveal">
-      <div class="cert-issuer">Cisco Networking Academy</div>
-      <div class="cert-name">Python Essentials 1</div>
-      <div class="cert-date">03 jan 2025</div>
-      <span class="cert-badge">✦ Certificate</span>
-    </div>
-
-    <div class="cert-card reveal">
-      <div class="cert-issuer">Cisco Networking Academy</div>
-      <div class="cert-name">Introduction to Data Science</div>
-      <div class="cert-date">03 aug 2026</div>
-      <span class="cert-badge">✦ Certificate</span>
-    </div>
-
-    <div class="cert-card reveal">
-      <div class="cert-issuer">Cisco Networking Academy</div>
-      <div class="cert-name">CyberOps Associate</div>
-      <div class="cert-date">20 jan 2026</div>
-      <span class="cert-badge">✦ Certificate</span>
-    </div>
-
-
-    <div class="cert-card reveal">
-      <div class="cert-issuer">Personal Project</div>
-      <div class="cert-name">Developer Portfolio — GitHub Pages</div>
-      <div class="cert-date">2025</div>
-      <span class="cert-badge">✦ Deployed</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-label">05 — Contact</div>
-  <div class="contact-grid">
-    <div class="contact-info reveal">
-      <h2>Let's build<br/><span style="font-family:'Instrument Serif',serif;font-style:italic;color:var(--accent)">something</span><br/>together.</h2>
-      <p>
-        Whether you have a project in mind, want to collaborate on something cool,
-        or just want to say hi — my inbox is always open.
-      </p>
-      <div class="social-links">
-        <a href="https://github.com/tec-ritam" target="_blank" class="social-link">
-          <div class="s-icon">GH</div>
-          github.com/tec-ritam
-        </a>
-        <a href="https://linkedin.com/in/ritam-bhoumik-4812943aa" target="_blank" class="social-link">
-          <div class="s-icon">in</div>
-          LinkedIn Profile
-        </a>
-        <a href="mailto:britam0099@gmail.com" class="social-link">
-          <div class="s-icon">@</div>
-                                      britam0099@gmail.com        </a>
-      </div>
-    </div>
-    <form id="contactForm" class="reveal">
-      <div class="form-group">
-        <label>Name</label>
-        <input type="text" id="fname" placeholder="Your name" required/>
-      </div>
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="femail" placeholder="your@email.com" required/>
-      </div>
-      <div class="form-group">
-        <label>Message</label>
-        <textarea id="fmsg" placeholder="Tell me about your project..." required></textarea>
-      </div>
-      <button type="submit" class="form-submit">Send Message →</button>
-      <div class="form-msg" id="formMsg"></div>
-    </form>
-  </div>
-</section>
-
-<!-- LOOPSTACK SHOWCASE -->
-<section id="loopstack">
-  <div class="section-label" style="position:relative;z-index:4;padding:1rem 6vw 0;">06 — Showcase</div>
-
-  <!-- Gradient overlay -->
-  <img src="https://api.getlayers.ai/storage/v1/object/public/public/assets/loopstack-f8c64439bf/black_gradient.svg" alt="" id="loopstack-gradient">
-
-  <!-- Hero content -->
-  <div class="ls-hero-content">
-    <h3 class="ls-hero-title">Apply Now to be part <br> of the closed beta</h3>
-    <button class="ls-hero-btn">
-      <span>Book a demo</span>
-      <span class="ls-blinking-dot"></span>
-    </button>
-  </div>
-
-  <!-- Footer block -->
-  <div class="ls-footer-container">
-    <div class="ls-footer-top">
-      <div class="ls-footer-title">Stay in Touch</div>
-      <div class="ls-footer-title">Think. Build. Repeat.</div>
-    </div>
-    <hr class="ls-footer-divider">
-    <div class="ls-footer-bottom">
-      <div class="ls-footer-socials">
-        <a href="#" aria-label="LinkedIn" class="ls-social-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-        </a>
-        <a href="#" aria-label="X" class="ls-social-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
-        </a>
-        <a href="#" aria-label="Instagram" class="ls-social-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-        </a>
-      </div>
-      <nav class="ls-footer-links">
-        <a href="#about" class="ls-footer-link">About</a>
-        <a href="#skills" class="ls-footer-link">Features</a>
-        <a href="#projects" class="ls-footer-link">Pricing</a>
-        <a href="#contact" class="ls-footer-link">Contact</a>
-      </nav>
-      <div class="ls-footer-copyright">© 2026 Loopstack</div>
-    </div>
-  </div>
-
-  <!-- Giant wordmark -->
-  <div class="ls-logo-wrap">
-    <div class="ls-logo-text">Loopstack</div>
-  </div>
-
-  <!-- Background video -->
-  <div class="ls-video-container">
-    <video autoplay muted loop playsinline class="ls-video">
-      <source src="https://api.getlayers.ai/storage/v1/object/public/public/assets/loopstack-f8c64439bf/flower.mp4" type="video/mp4">
-    </video>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 Ritam · Built with 💚 and clean code</p>
-  <p>Designed & Developed by <a href="#hero">Ritam Bhoumik</a></p>
-</footer>
-
-<script>
-  /* ── MOBILE NAV ── */
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobileNav');
-  hamburger.addEventListener('click',()=>{
-    hamburger.classList.toggle('active');
-    mobileNav.classList.toggle('open');
-  });
-  function closeMobileNav(){
-    hamburger.classList.remove('active');
-    mobileNav.classList.remove('open');
-  }
-
-  /* ── CUSTOM CURSOR (Loopstack glassmorphism) ── */
-  const glassCard = document.getElementById('ls-glass-card');
-  const cursorRing = document.getElementById('ls-cursor-ring');
-
-  if (glassCard && cursorRing) {
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let cardX = mouseX, cardY = mouseY;
-    let ringX = mouseX, ringY = mouseY;
-    let isFirstMove = true;
-    let scale = 0, targetScale = 0;
-    let isHoveringInteractive = false;
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (isFirstMove) {
-        cardX = mouseX; cardY = mouseY;
-        ringX = mouseX; ringY = mouseY;
-        isFirstMove = false;
-        glassCard.classList.add('active');
-        cursorRing.classList.add('active');
-      }
-      if (!isHoveringInteractive) targetScale = 1;
-    });
-
-    document.addEventListener('mouseleave', () => { targetScale = 0; });
-    document.addEventListener('mouseenter', () => { if (!isHoveringInteractive) targetScale = 1; });
-
-    // Expand ring + hide pill on interactive elements
-    document.addEventListener('mouseover', (e) => {
-      if (e.target.closest('button, a, .btn-primary, .btn-secondary, .btn-cv, .nav-cta, .ls-hero-btn, input, textarea, .form-submit')) {
-        isHoveringInteractive = true;
-        targetScale = 0;
-        cursorRing.classList.add('expanded');
-      }
-    });
-    document.addEventListener('mouseout', (e) => {
-      if (e.target.closest('button, a, .btn-primary, .btn-secondary, .btn-cv, .nav-cta, .ls-hero-btn, input, textarea, .form-submit')) {
-        isHoveringInteractive = false;
-        targetScale = 1;
-        cursorRing.classList.remove('expanded');
-      }
-    });
-
-    (function updateCursorPhysics() {
-      cardX += (mouseX - cardX) * 0.08;
-      cardY += (mouseY - cardY) * 0.08;
-      ringX = mouseX;
-      ringY = mouseY;
-      scale += (targetScale - scale) * 0.15;
-      const currentRingScale = cursorRing.classList.contains('expanded') ? 1.6 * scale : scale;
-      glassCard.style.transform = `translate3d(${cardX}px, ${cardY}px, 0) translate(-50%, -50%) scale(${scale})`;
-      cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${currentRingScale})`;
-      requestAnimationFrame(updateCursorPhysics);
-    })();
-  }
-
-  /* ── LOOPSTACK REVEAL ANIMATIONS ── */
-  const lsSection = document.getElementById('loopstack');
-  if (lsSection) {
-    // Split wordmark into letters
-    const logoText = lsSection.querySelector('.ls-logo-text');
-    if (logoText) {
-      const text = logoText.textContent.trim();
-      logoText.innerHTML = '';
-      [...text].forEach((char, index) => {
-        const wrapper = document.createElement('span');
-        wrapper.className = 'ls-letter-wrapper';
-        const inner = document.createElement('span');
-        inner.textContent = char === ' ' ? '\u00A0' : char;
-        inner.className = 'ls-letter-inner';
-        inner.style.animationDelay = `${index * 0.09}s`;
-        wrapper.appendChild(inner);
-        logoText.appendChild(wrapper);
-      });
-    }
-
-    // Split headline into words
-    const heroTitle = lsSection.querySelector('.ls-hero-title');
-    if (heroTitle) {
-      const html = heroTitle.innerHTML;
-      const parts = html.split(/(\s+|<br\s*\/?>)/i);
-      heroTitle.innerHTML = '';
-      let wordIndex = 0;
-      parts.forEach(part => {
-        if (part.trim() === '') {
-          heroTitle.appendChild(document.createTextNode(' '));
-        } else if (part.toLowerCase().startsWith('<br')) {
-          heroTitle.appendChild(document.createElement('br'));
-        } else {
-          const wrapper = document.createElement('span');
-          wrapper.className = 'ls-word-wrapper';
-          const inner = document.createElement('span');
-          inner.className = 'ls-word-inner';
-          inner.textContent = part;
-          inner.style.animationDelay = `${wordIndex * 0.1}s`;
-          wordIndex++;
-          wrapper.appendChild(inner);
-          heroTitle.appendChild(wrapper);
-        }
-      });
-    }
-
-    // Trigger animations when section scrolls into view
-    const lsObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          lsSection.classList.add('ls-animate');
-          lsObserver.disconnect();
-        }
-      });
-    }, { threshold: 0.15 });
-    lsObserver.observe(lsSection);
-  }
-
-  /* ── SCROLL REVEAL ── */
-  const ro = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('revealed'); }
-    });
-  },{threshold:.12});
-  document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
-
-  /* ── SKILL BARS ── */
-  const barObs = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        e.target.querySelectorAll('.skill-bar').forEach(b=>{
-          b.style.width = b.dataset.width;
-        });
-      }
-    });
-  },{threshold:.25});
-  document.querySelectorAll('.skill-card').forEach(c=>barObs.observe(c));
-
-  /* ── GITHUB PROJECTS ── */
-  const GH_USERNAME = 'tec-ritam';
-  const langColors = {
-    JavaScript:'#f7df1e',Java:'#b07219',Python:'#3572A5',
-    C:'#555555',HTML:'#e34c26',CSS:'#563d7c',
-    TypeScript:'#2b7489',PHP:'#4f5d95',Shell:'#89e051'
-  };
-
-  async function loadGitHubProjects(){
-    const grid = document.getElementById('projectsGrid');
-    try{
-      const res = await fetch(`https://api.github.com/users/${GH_USERNAME}/repos?sort=updated&per_page=12`);
-      if(!res.ok) throw new Error('GitHub API error');
-      const repos = await res.json();
-      const filtered = repos.filter(r=>!r.fork && r.name !== 'ForgeFit-Ritam' && r.name !== 'photogalary').slice(0,6);
-      document.getElementById('ghLoading').remove();
-      if(filtered.length === 0){
-        grid.innerHTML = '<p class="error-text">// No public repositories found yet.</p>';
-        return;
-      }
-      filtered.forEach(repo=>{
-        const color = langColors[repo.language] || '#888';
-        const card = document.createElement('a');
-        card.className = 'project-card reveal';
-        card.href = repo.html_url;
-        card.target = '_blank';
-        card.rel = 'noopener noreferrer';
-        card.innerHTML = `
-          <div class="project-top">
-            <span class="project-icon">📁</span>
-            <span class="project-stars">★ ${repo.stargazers_count}</span>
+    <!-- 02 — Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker"><span class="num">02</span><span>Skills</span></div>
+            <h2 class="section-title">Technical capabilities</h2>
+            <p class="section-sub">Filter by domain to inspect languages, frameworks, and tools used across coursework and deployed software</p>
           </div>
-          <div class="project-name">${repo.name}</div>
-          <div class="project-desc">${repo.description || 'No description provided.'}</div>
-          <div class="project-footer">
-            <span class="lang-badge" style="color:${color}">${repo.language || 'Unknown'}</span>
-            <span class="project-arrow">→</span>
+
+          <div class="tabs-group" role="tablist" aria-label="Filter skills">
+            <button type="button" class="filter-tab is-active" data-skill-cat="all">All</button>
+            <button type="button" class="filter-tab" data-skill-cat="languages">Languages</button>
+            <button type="button" class="filter-tab" data-skill-cat="web">Web &amp; Cloud</button>
+            <button type="button" class="filter-tab" data-skill-cat="ai">AI &amp; Data</button>
+            <button type="button" class="filter-tab" data-skill-cat="tools">Tools</button>
           </div>
-        `;
-        grid.appendChild(card);
-        ro.observe(card);
-        if(window.VanillaTilt) {
-          VanillaTilt.init(card, { max: 5, speed: 400, glare: true, "max-glare": 0.05, scale: 1.02 });
-        }
-      });
-    }catch(err){
-      const loader = document.getElementById('ghLoading');
-      if(loader) loader.innerHTML = '// Could not load GitHub projects. <a href="https://github.com/tec-ritam" target="_blank" style="color:var(--accent2)">View on GitHub →</a>';
-    }
-  }
-  loadGitHubProjects();
+        </div>
 
-  /* ── CONTACT FORM ── */
-  document.getElementById('contactForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    const msg = document.getElementById('formMsg');
-    const name = document.getElementById('fname').value.trim();
-    const email = document.getElementById('femail').value.trim();
-    const message = document.getElementById('fmsg').value.trim();
+        <div class="skills-grid" id="skillsGrid">
+          <article class="card-surface skill-card reveal" data-cat="languages" style="--level:0.86">
+            <div class="skill-top">
+              <div class="skill-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+              </div>
+              <span class="skill-tier">Core</span>
+            </div>
+            <h3 class="skill-name">Java &amp; OOP</h3>
+            <p class="skill-desc">Classes, inheritance, polymorphism, encapsulation, abstraction, exception handling, Collections, and JDBC.</p>
+            <div class="skill-meter" aria-hidden="true"><div class="skill-meter-fill"></div></div>
+          </article>
 
-    if(!name || !email || !message){
-      msg.className = 'form-msg error';
-      msg.textContent = '✗ Please fill in all fields.';
-      return;
-    }
+          <article class="card-surface skill-card reveal" data-cat="web" style="--level:0.84">
+            <div class="skill-top">
+              <div class="skill-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              </div>
+              <span class="skill-tier">Production</span>
+            </div>
+            <h3 class="skill-name">React &amp; TypeScript</h3>
+            <p class="skill-desc">Component architecture, React Router, Framer Motion transitions, Recharts analytics, and responsive Vite builds.</p>
+            <div class="skill-meter" aria-hidden="true"><div class="skill-meter-fill"></div></div>
+          </article>
 
-    // Open mailto as fallback — wire to Formspree or EmailJS for production
-    const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-    window.location.href = `mailto:britam0099@gmail.com?subject=${subject}&body=${body}`;
+          <article class="card-surface skill-card reveal" data-cat="web" style="--level:0.82">
+            <div class="skill-top">
+              <div class="skill-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              </div>
+              <span class="skill-tier">Production</span>
+            </div>
+            <h3 class="skill-name">Supabase &amp; SQL</h3>
+            <p class="skill-desc">PostgreSQL schemas, Row-Level Security policies, Auth, media storage buckets, and MySQL relational design.</p>
+            <div class="skill-meter" aria-hidden="true"><div class="skill-meter-fill"></div></div>
+          </article>
 
-    msg.className = 'form-msg success';
-    msg.textContent = 'Thank you, I will contact with you as soon as possible';
-    this.reset();
-  });
+          <article class="card-surface skill-card reveal" data-cat="ai" style="--level:0.78">
+            <div class="skill-top">
+              <div class="skill-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/><path d="M9 14h6"/></svg>
+              </div>
+              <span class="skill-tier">Applied</span>
+            </div>
+            <h3 class="skill-name">PyTorch &amp; MediaPipe</h3>
+            <p class="skill-desc">Transfer learning (ResNet-18), Grad-CAM explainability, stacked LSTM forecasting, and real-time pose tracking.</p>
+            <div class="skill-meter" aria-hidden="true"><div class="skill-meter-fill"></div></div>
+          </article>
 
-  /* ── MOBILE NAV BACKDROP ── */
-  document.getElementById('hamburger').addEventListener('click', () => {
-    document.getElementById('mobileNavBackdrop').classList.toggle('active');
-  });
-  const originalClose = closeMobileNav;
-  closeMobileNav = function() {
-    originalClose();
-    document.getElementById('mobileNavBackdrop').classList.remove('active');
-  };
-</script>
-<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
-<script>
-  /* ── TYPED.JS ── */
-  new Typed('#typed-text', {
-    strings: ['digital', 'premium', 'interactive', 'creative'],
-    typeSpeed: 80,
-    backSpeed: 40,
-    backDelay: 1500,
-    loop: true,
-    showCursor: false
-  });
+          <article class="card-surface skill-card reveal" data-cat="languages" style="--level:0.76">
+            <div class="skill-top">
+              <div class="skill-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+              </div>
+              <span class="skill-tier">Core</span>
+            </div>
+            <h3 class="skill-name">Data Structures &amp; C</h3>
+            <p class="skill-desc">Arrays, linked lists, stacks, queues, recursion, and backtracking implemented in C and Java.</p>
+            <div class="skill-meter" aria-hidden="true"><div class="skill-meter-fill"></div></div>
+          </article>
 
-  /* ── VANILLA TILT ── */
-  VanillaTilt.init(document.querySelectorAll(".stat-card, .skill-card, .cert-card, .project-card, .about-right"), {
-    max: 5,
-    speed: 400,
-    glare: true,
-    "max-glare": 0.05,
-    scale: 1.02
-  });
-</script>
+          <article class="card-surface skill-card reveal" data-cat="web" style="--level:0.80">
+            <div class="skill-top">
+              <div class="skill-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </div>
+              <span class="skill-tier">Production</span>
+            </div>
+            <h3 class="skill-name">HTML, CSS &amp; Tailwind</h3>
+            <p class="skill-desc">Semantic markup, CSS Grid and Flexbox systems, Tailwind utility themes, and accessible UI states.</p>
+            <div class="skill-meter" aria-hidden="true"><div class="skill-meter-fill"></div></div>
+          </article>
+
+          <article class="card-surface skill-card reveal" data-cat="languages" style="--level:0.72">
+            <div class="skill-top">
+              <div class="skill-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/></svg>
+              </div>
+              <span class="skill-tier">Applied</span>
+            </div>
+            <h3 class="skill-name">Python, Node.js &amp; PHP</h3>
+            <p class="skill-desc">Express REST APIs, data processing notebooks, automation scripts, and server-side form handling.</p>
+            <div class="skill-meter" aria-hidden="true"><div class="skill-meter-fill"></div></div>
+          </article>
+
+          <article class="card-surface skill-card reveal" data-cat="tools" style="--level:0.85">
+            <div class="skill-top">
+              <div class="skill-icon-box">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M6 9v12"/></svg>
+              </div>
+              <span class="skill-tier">Daily</span>
+            </div>
+            <h3 class="skill-name">Git, GitHub &amp; Netlify</h3>
+            <p class="skill-desc">Branching workflows, continuous deployment, VS Code, IntelliJ IDEA, and Google Colab T4 pipelines.</p>
+            <div class="skill-meter" aria-hidden="true"><div class="skill-meter-fill"></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker"><span class="num">03</span><span>Projects</span></div>
+            <h2 class="section-title">Selected software and research</h2>
+            <p class="section-sub">Filter by category or search by stack to inspect architecture details, verified benchmarks, and live deployments</p>
+          </div>
+
+          <a href="https://github.com/tec-ritam" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+            <span>GitHub profile</span>
+            <svg class="icon icon-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+        </div>
+
+        <div class="projects-controls reveal">
+          <div class="tabs-group" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-tab is-active" data-proj-cat="all">All</button>
+            <button type="button" class="filter-tab" data-proj-cat="web">Live web apps</button>
+            <button type="button" class="filter-tab" data-proj-cat="ml">AI &amp; ML</button>
+            <button type="button" class="filter-tab" data-proj-cat="repos">GitHub repos</button>
+          </div>
+
+          <div class="search-box">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="projectSearch" class="search-input" placeholder="Search projects or stack" aria-label="Search projects" />
+          </div>
+        </div>
+
+        <div class="projects-grid" id="featuredProjectsGrid"></div>
+
+        <div class="github-subhead reveal" id="githubHeader">
+          <h3>Public repositories</h3>
+          <span class="project-meta tabular" id="githubCount">Loading</span>
+        </div>
+
+        <div class="github-grid" id="githubReposGrid"></div>
+      </div>
+    </section>
+
+    <!-- 04 — Certificates -->
+    <section id="certificates" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker"><span class="num">04</span><span>Certificates</span></div>
+            <h2 class="section-title">Credentials and academic record</h2>
+          </div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="https://drive.google.com/drive/folders/17vBCbzudNODMPz4g6kh-DZgrmezmUNBO?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+              <span>Drive folder</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <button type="button" class="btn btn-sm btn-primary" id="certCvBtn">Preview CV</button>
+          </div>
+        </div>
+
+        <div class="certs-grid">
+          <button type="button" class="card-surface cert-card reveal" data-cert="python">
+            <div>
+              <div class="cert-issuer">Cisco Networking Academy</div>
+              <div class="cert-name">Python Essentials 1</div>
+              <div class="cert-date">03 Jan 2025</div>
+            </div>
+            <span class="cert-action-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="card-surface cert-card reveal" data-cert="cyberops">
+            <div>
+              <div class="cert-issuer">Cisco Networking Academy</div>
+              <div class="cert-name">CyberOps Associate</div>
+              <div class="cert-date">20 Jan 2026</div>
+            </div>
+            <span class="cert-action-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="card-surface cert-card reveal" data-cert="datascience">
+            <div>
+              <div class="cert-issuer">Cisco Networking Academy</div>
+              <div class="cert-name">Introduction to Data Science</div>
+              <div class="cert-date">03 Aug 2026</div>
+            </div>
+            <span class="cert-action-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </button>
+
+          <button type="button" class="card-surface cert-card reveal" data-cert="deployments">
+            <div>
+              <div class="cert-issuer">Production Deployments</div>
+              <div class="cert-name">PixVerse, ForgeFit &amp; Portfolio on Netlify</div>
+              <div class="cert-date">2025 – 2026</div>
+            </div>
+            <span class="cert-action-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="section-kicker"><span class="num">05</span><span>Contact</span></div>
+            <h2 class="section-title">Start a conversation</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <p class="section-sub" style="margin-top:0;">
+              Open to software engineering internships, collaborative full-stack builds, and applied machine learning work. Choose a direct channel below or send a structured message.
+            </p>
+
+            <div class="contact-channels">
+              <div class="channel-row">
+                <div class="channel-left">
+                  <div class="channel-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="channel-label">Email</div>
+                    <div class="channel-value">britam0099@gmail.com</div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" id="copyEmailBtn">Copy</button>
+              </div>
+
+              <a href="https://github.com/tec-ritam" target="_blank" rel="noopener noreferrer" class="channel-row">
+                <div class="channel-left">
+                  <div class="channel-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="channel-label">GitHub</div>
+                    <div class="channel-value">github.com/tec-ritam</div>
+                  </div>
+                </div>
+                <svg class="icon icon-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+
+              <a href="https://linkedin.com/in/ritam-bhoumik-4812943aa" target="_blank" rel="noopener noreferrer" class="channel-row">
+                <div class="channel-left">
+                  <div class="channel-icon">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                  </div>
+                  <div style="min-width:0;">
+                    <div class="channel-label">LinkedIn</div>
+                    <div class="channel-value">linkedin.com/in/ritam-bhoumik-4812943aa</div>
+                  </div>
+                </div>
+                <svg class="icon icon-arrow-up-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-form-panel reveal">
+            <div class="panel-heading">
+              <span>Message composer</span>
+              <span class="meta">Select a topic</span>
+            </div>
+
+            <div class="topic-pills" id="topicPills" role="radiogroup" aria-label="Inquiry topic">
+              <button type="button" class="topic-pill is-active" data-topic="Project inquiry">Project inquiry</button>
+              <button type="button" class="topic-pill" data-topic="Internship or role">Internship or role</button>
+              <button type="button" class="topic-pill" data-topic="Collaboration">Collaboration</button>
+              <button type="button" class="topic-pill" data-topic="General">General</button>
+            </div>
+
+            <form id="contactForm" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="fname">Name</label>
+                  <input type="text" id="fname" placeholder="Your name" required />
+                </div>
+                <div class="field">
+                  <label for="femail">Email</label>
+                  <input type="email" id="femail" placeholder="you@domain.com" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="fmsg">Message</label>
+                  <span class="field-count" id="msgCount">0 / 600</span>
+                </div>
+                <textarea id="fmsg" maxlength="600" placeholder="Share project scope, role details, or timeline" required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  <span>Open email client</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                </button>
+                <button type="button" class="btn btn-secondary" id="openGmailBtn">Open in Gmail</button>
+                <button type="button" class="btn btn-ghost" id="copyMsgBtn">Copy text</button>
+              </div>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-wordmark">Ritam Bhoumik</div>
+          <p class="footer-note">Brainware University · BCA (2024 – Present) · Kolkata</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" id="backToTopBtn">
+          <svg class="icon icon-arrow-up" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+          <span>Back to top</span>
+        </button>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Ritam Bhoumik</span>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+          <a href="https://github.com/tec-ritam" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="projModalTitle">Project</h3>
+          <div class="modal-sub" id="projModalSub">Details</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="projectModal" aria-label="Close modal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="projModalBody"></div>
+      <div class="modal-footer" id="projModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Resume / CV Preview Modal -->
+  <div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h3 class="modal-title" id="cvModalTitle">Ritam Bhoumik — Curriculum Vitae</h3>
+          <div class="modal-sub">BWU/BCA/24/160 · Brainware University, Kolkata</div>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="cvModal" aria-label="Close CV preview">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="panel-heading"><span>Education</span><span class="meta">2024 – Present</span></div>
+          <p style="font-size:14px;color:var(--text-secondary);">Bachelor of Computer Application (BCA), 5th Semester — Brainware University, Kolkata.</p>
+        </div>
+        <div>
+          <div class="panel-heading"><span>Flagship builds</span><span class="meta">2025 – 2026</span></div>
+          <ul class="modal-list">
+            <li><span><strong>PixVerse — Private Photo Archive:</strong> React, Express, Supabase Postgres &amp; Storage with multi-user RLS, in-browser editor, stories, and albums.</span></li>
+            <li><span><strong>ForgeFit — Strength &amp; Physique Logbook:</strong> React, TypeScript, Google MediaPipe webcam rep counter, physique symmetry scan, and Recharts analytics.</span></li>
+            <li><span><strong>Pneumonia Detection CNN &amp; Grad-CAM:</strong> PyTorch ResNet-18 classifier achieving 88.14% test accuracy, 99.23% recall, and 0.9621 ROC-AUC.</span></li>
+            <li><span><strong>Patient Health LSTM Forecasting:</strong> Stacked LSTM (64 → 32) predicting heart-rate trajectories from 5 multivariate vital signs.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="panel-heading"><span>Certifications</span><span class="meta">Cisco Networking Academy</span></div>
+          <ul class="modal-list">
+            <li><span>Python Essentials 1 (03 Jan 2025)</span></li>
+            <li><span>CyberOps Associate (20 Jan 2026)</span></li>
+            <li><span>Introduction to Data Science (03 Aug 2026)</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-sm btn-secondary" id="printCvBtn">Print page</button>
+        <a href="https://drive.google.com/file/d/17HomoFFE7atnHoKQ_m1QRoerOWU-dCPV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+          <span>Open PDF on Google Drive</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="modal-panel cmd-panel">
+      <div class="cmd-search-wrap">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdInput" class="cmd-input" placeholder="Jump to section, project, or action" autocomplete="off" />
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Queue -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js?v=5"></script>
 </body>
 </html>
