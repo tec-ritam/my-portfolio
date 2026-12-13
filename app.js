@@ -247,6 +247,7 @@
     let step = 0;
     let pointerX = -9999;
     let pointerY = -9999;
+    const ripples = [];
 
     const heroSection = $('#hero');
     if (heroSection) {
@@ -256,6 +257,19 @@
           const rect = canvas.getBoundingClientRect();
           pointerX = e.clientX - rect.left;
           pointerY = e.clientY - rect.top;
+        },
+        { passive: true }
+      );
+      heroSection.addEventListener(
+        'pointerdown',
+        (e) => {
+          const rect = canvas.getBoundingClientRect();
+          ripples.push({
+            x: e.clientX - rect.left,
+            y: e.clientY - rect.top,
+            born: performance.now()
+          });
+          if (ripples.length > 5) ripples.shift();
         },
         { passive: true }
       );
@@ -298,22 +312,40 @@
     }
 
     function drawFrame(t) {
+      const now = performance.now();
+      for (let r = ripples.length - 1; r >= 0; r--) {
+        if (now - ripples[r].born > 950) ripples.splice(r, 1);
+      }
+
       ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
       for (let i = 0; i < cells.length; i++) {
         const c = cells[i];
         const cx = c.x * cell + cell / 2;
         const cy = c.y * cell + cell / 2;
         const pulse = Math.sin(c.seed * 0.4 + t * 0.35 + c.x * 0.12) * 0.5 + 0.5;
-        const lum = c.base * 0.55 + pulse * 0.45;
+        let lum = c.base * 0.55 + pulse * 0.45;
+
+        let rippleHit = false;
+        for (let r = 0; r < ripples.length; r++) {
+          const rp = ripples[r];
+          const age = (now - rp.born) / 950;
+          const radius = age * 360;
+          const dist = Math.hypot(cx - rp.x, cy - rp.y);
+          if (Math.abs(dist - radius) < 28) {
+            lum = Math.min(1, lum + (1 - age) * 0.6);
+            rippleHit = true;
+          }
+        }
+
         if (lum < 0.24) continue;
 
         const dx = cx - pointerX;
         const dy = cy - pointerY;
-        const nearPointer = dx * dx + dy * dy < 140 * 140;
+        const nearPointer = dx * dx + dy * dy < 150 * 150;
 
         const idx = Math.min(chars.length - 1, Math.floor(lum * chars.length));
-        if (nearPointer || (c.accent && lum > 0.7)) {
-          ctx.fillStyle = nearPointer ? 'rgba(76, 195, 138, 0.72)' : 'rgba(76, 195, 138, 0.55)';
+        if (rippleHit || nearPointer || (c.accent && lum > 0.7)) {
+          ctx.fillStyle = rippleHit || nearPointer ? 'rgba(76, 195, 138, 0.78)' : 'rgba(76, 195, 138, 0.55)';
         } else {
           const alpha = (0.16 + lum * 0.28).toFixed(2);
           ctx.fillStyle = `rgba(161, 166, 179, ${alpha})`;
@@ -345,6 +377,39 @@
       drawFrame(step++);
     }
     rafId = requestAnimationFrame(loop);
+  }
+
+  /* --------------------------------------------------------------------------
+     Hero Rotating Role Descriptor
+     -------------------------------------------------------------------------- */
+  function initRoleRotator() {
+    const container = $('#roleRotator');
+    if (!container) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const items = $$('.role-item', container);
+    if (items.length < 2) return;
+    let idx = 0;
+    let paused = false;
+
+    container.addEventListener('mouseenter', () => { paused = true; });
+    container.addEventListener('mouseleave', () => { paused = false; });
+
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      const current = items[idx];
+      idx = (idx + 1) % items.length;
+      const next = items[idx];
+
+      current.classList.remove('is-active');
+      current.classList.add('is-leaving');
+      next.classList.remove('is-leaving');
+      next.classList.add('is-active');
+
+      setTimeout(() => {
+        current.classList.remove('is-leaving');
+      }, 450);
+    }, 3000);
   }
 
   /* --------------------------------------------------------------------------
@@ -452,6 +517,12 @@
         `;
       }
 
+      const telemetryLogs = {
+        forgefit: 'mediapipe/tasks-vision: 30fps pose landmark pipeline ready',
+        pixverse: 'supabase/postgres: rls user-isolation policies active',
+        pneumonia: 'resnet18/layer4.conv2: grad-cam heatmap hook attached'
+      };
+
       body.innerHTML = `
         <div class="wb-panel">
           <div class="wb-head">
@@ -469,6 +540,10 @@
               .map((s) => `<span class="tag">${escapeHtml(s)}</span>`)
               .join('')}
           </div>
+          <div class="wb-telemetry">
+            <span class="prompt">&gt;</span>
+            <span id="wbStreamText"></span>
+          </div>
         </div>
         <div class="wb-footer">
           <span class="wb-hint">Switch tabs to inspect</span>
@@ -481,6 +556,26 @@
           </div>
         </div>
       `;
+
+      const streamEl = $('#wbStreamText', body);
+      const targetLog = telemetryLogs[proj.id] || 'build verified';
+      if (streamEl) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          streamEl.textContent = targetLog;
+        } else {
+          let charIdx = 0;
+          streamEl.textContent = '';
+          const stepLog = () => {
+            if (!streamEl.isConnected) return;
+            charIdx += 2;
+            streamEl.textContent = targetLog.slice(0, charIdx);
+            if (charIdx < targetLog.length) {
+              requestAnimationFrame(stepLog);
+            }
+          };
+          requestAnimationFrame(stepLog);
+        }
+      }
 
       const noteEl = $('#wbLiveNote', body);
       $$('[data-bar-note]', body).forEach((bar) => {
@@ -546,12 +641,15 @@
       }
 
       const marker = window.scrollY + 140;
-      let activeId = '';
+      let activeId = 'hero';
       for (const sec of sections) {
         if (sec.offsetTop <= marker) activeId = sec.id;
       }
       navLinks.forEach((link) => {
         link.classList.toggle('is-active', link.dataset.section === activeId);
+      });
+      $$('.rail-link').forEach((r) => {
+        r.classList.toggle('is-active', r.dataset.rail === activeId);
       });
       syncNavIndicator();
     }
@@ -600,6 +698,25 @@
     requestAnimationFrame(frame);
   }
 
+  function animateSkillPct(card) {
+    const pctEl = $('.skill-pct[data-pct]', card);
+    if (!pctEl) return;
+    const target = Number(pctEl.dataset.pct || 0);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pctEl.textContent = `${target}%`;
+      return;
+    }
+    const duration = 620;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      pctEl.textContent = `${Math.round(eased * target)}%`;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
   function initReveals() {
     const revealEls = $$('.reveal');
     const statEls = $$('.stat-num[data-count]');
@@ -616,6 +733,9 @@
             el.style.transitionDelay = `${Math.min(idx, 5) * 45}ms`;
           }
           el.classList.add('revealed');
+          if (el.classList.contains('skill-card')) {
+            animateSkillPct(el);
+          }
           revealObserver.unobserve(el);
         });
       },
@@ -639,20 +759,76 @@
   }
 
   /* --------------------------------------------------------------------------
-     Card Surface Catchlight
+     Card Surface Catchlight + 3D Tilt + Magnetic Buttons (Fine Pointer Only)
      -------------------------------------------------------------------------- */
   function initCardCatchlight() {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     document.addEventListener(
       'pointermove',
       (e) => {
         const card = e.target.closest('.card-surface');
-        if (!card) return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        if (card) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          if (finePointer && !reduced) {
+            const rx = (((y / Math.max(rect.height, 1)) - 0.5) * -5.5).toFixed(2);
+            const ry = (((x / Math.max(rect.width, 1)) - 0.5) * 5.5).toFixed(2);
+            card.style.setProperty('--rx', `${rx}deg`);
+            card.style.setProperty('--ry', `${ry}deg`);
+          }
+        }
+
+        if (finePointer && !reduced) {
+          const wb = e.target.closest('.workbench');
+          if (wb) {
+            const r = wb.getBoundingClientRect();
+            const rx = (((e.clientY - r.top) / Math.max(r.height, 1) - 0.5) * -3).toFixed(2);
+            const ry = (((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 3).toFixed(2);
+            wb.style.setProperty('--rx', `${rx}deg`);
+            wb.style.setProperty('--ry', `${ry}deg`);
+          }
+
+          const mag = e.target.closest('.btn-magnetic');
+          if (mag) {
+            const r = mag.getBoundingClientRect();
+            const bx = (((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 8).toFixed(1);
+            const by = (((e.clientY - r.top) / Math.max(r.height, 1) - 0.5) * 6).toFixed(1);
+            mag.style.setProperty('--bx', `${bx}px`);
+            mag.style.setProperty('--by', `${by}px`);
+          }
+        }
       },
       { passive: true }
     );
+
+    if (finePointer && !reduced) {
+      document.addEventListener(
+        'pointerout',
+        (e) => {
+          const card = e.target.closest('.card-surface');
+          if (card && !card.contains(e.relatedTarget)) {
+            card.style.setProperty('--rx', '0deg');
+            card.style.setProperty('--ry', '0deg');
+          }
+          const wb = e.target.closest('.workbench');
+          if (wb && !wb.contains(e.relatedTarget)) {
+            wb.style.setProperty('--rx', '0deg');
+            wb.style.setProperty('--ry', '0deg');
+          }
+          const mag = e.target.closest('.btn-magnetic');
+          if (mag && !mag.contains(e.relatedTarget)) {
+            mag.style.setProperty('--bx', '0px');
+            mag.style.setProperty('--by', '0px');
+          }
+        },
+        { passive: true }
+      );
+    }
   }
 
   /* --------------------------------------------------------------------------
@@ -679,6 +855,7 @@
             void card.offsetWidth;
             card.style.animationDelay = `${Math.min(visibleIdx++, 6) * 40}ms`;
             card.classList.add('revealed', 'filter-enter');
+            animateSkillPct(card);
           }
         });
       });
@@ -1224,6 +1401,7 @@
      Bootstrap
      -------------------------------------------------------------------------- */
   initHeroGlyphCanvas();
+  initRoleRotator();
   initWorkbench();
   initScrollControls();
   initReveals();
